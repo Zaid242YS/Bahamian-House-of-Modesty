@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Bahamas Luxury Residence Proposal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --navy: #0c1730;
+      --navy-2: #132344;
+      --navy-3: #1a2f57;
+      --gold: #c8a86a;
+      --gold-soft: #efe4cd;
+      --cream: #f8f5ef;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --line: #d9e1ea;
+      --soft-bg: #eef3f8;
+      --green: #204c3a;
+      --shadow: 0 14px 40px rgba(16, 24, 40, 0.10);
+      --radius: 20px;
+      --max-width: 1500px;
+      --sidebar-width: 290px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, #f7fafc 0%, #edf3f8 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      min-height: 100vh;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      background: transparent;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: var(--white);
+      padding: 28px 20px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      overflow-y: auto;
+    }
+
+    .brand {
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .brand h1 {
+      font-size: 1.3rem;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .brand .accent {
+      color: var(--gold);
+    }
+
+    .brand p {
+      color: #d3dfef;
+      font-size: 0.93rem;
+    }
+
+    .nav-group {
+      margin-top: 20px;
+    }
+
+    .nav-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #a8b7cd;
+      margin-bottom: 10px;
+    }
+
+    .nav-links {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      color: #edf4ff;
+      text-decoration: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      transition: 0.25s ease;
+      display: block;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255,255,255,0.06);
+      border-color: rgba(255,255,255,0.09);
+      transform: translateX(2px);
+    }
+
+    .sidebar-actions {
+      margin-top: 28px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .sidebar-btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      border: none;
+      transition: 0.25s ease;
+    }
+
+    .sidebar-btn.primary {
+      background: var(--gold);
+      color: #1e1b16;
+    }
+
+    .sidebar-btn.secondary {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .sidebar-btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    .main {
+      padding: 22px;
+    }
+
+    .panel {
+      background: rgba(255,255,255,0.82);
+      border: 1px solid rgba(217,225,234,0.9);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      background:
+        linear-gradient(120deg, rgba(8,18,35,0.86), rgba(12,23,48,0.70)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1800&q=80') center/cover no-repeat;
+      color: white;
+    }
+
+    .hero-left {
+      padding: 68px 56px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .kicker {
+      display: inline-block;
+      width: fit-content;
+      background: rgba(200,168,106,0.18);
+      color: #f8e7bf;
+      border: 1px solid rgba(200,168,106,0.38);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+
+    .hero h2 {
+      font-size: 3.2rem;
+      line-height: 1.08;
+      margin-bottom: 18px;
+      max-width: 760px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #e2ebf7;
+      max-width: 720px;
+      margin-bottom: 24px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .tag {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .hero-right {
+      padding: 42px 30px 42px 0;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-card {
+      width: 100%;
+      background: rgba(255,255,255,0.11);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 24px;
+      backdrop-filter: blur(10px);
+      padding: 26px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.14);
+    }
+
+    .hero-card h3 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #fff;
+    }
+
+    .hero-metrics {
+      display: grid;
+      gap: 14px;
+    }
+
+    .hero-metric {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .hero-metric strong {
+      display: block;
+      font-size: 1.08rem;
+      color: #fff;
+    }
+
+    .hero-metric span {
+      color: #d8e4f2;
+      font-size: 0.92rem;
+    }
+
+    .content-wrap {
+      padding: 28px;
+      display: grid;
+      gap: 26px;
+    }
+
+    section {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      max-width: 980px;
+      margin-bottom: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .stat-card {
+      background: linear-gradient(180deg, #ffffff, #f8fbfe);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 20px;
+    }
+
+    .stat-card .label {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .stat-card .value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .stat-card .small {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #fff, #fbfdff);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .card h3,
+    .card h4 {
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+    }
+
+    .list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .list li {
+      padding: 10px 0;
+      border-bottom: 1px solid #edf2f7;
+      color: var(--text);
+    }
+
+    .list li:last-child {
+      border-bottom: none;
+    }
+
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .policy-pill {
+      background: linear-gradient(180deg, #fffaf1, #fff);
+      border: 1px solid #e9ddc4;
+      border-radius: 18px;
+      padding: 18px 14px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .gallery-card {
+      overflow: hidden;
+      border-radius: 20px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card .caption {
+      padding: 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .model-card {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .model-head {
+      background: linear-gradient(135deg, var(--navy), var(--navy-3));
+      color: white;
+      padding: 20px 22px;
+    }
+
+    .model-head h3 {
+      color: white;
+      margin-bottom: 5px;
+    }
+
+    .model-body {
+      padding: 20px 22px 24px;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #e7edf4;
+      text-align: left;
+      vertical-align: top;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #f7fafc;
+      color: var(--navy);
+    }
+
+    .note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--gold);
+      background: #faf8f3;
+      color: var(--muted);
+      border-radius: 12px;
+    }
+
+    .roi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .roi-card {
+      background: linear-gradient(180deg, #fff, #f7fafc);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .roi-card h3 {
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .roi-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+      margin: 10px 0 8px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 16px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fff;
+    }
+
+    .timeline-num {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .footer {
+      background: linear-gradient(180deg, var(--navy), #09111f);
+      color: #d6e0eb;
+      border-radius: 24px;
+      padding: 26px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer strong {
+      color: #fff;
+    }
+
+    .mobile-topbar {
+      display: none;
+    }
+
+    @media (max-width: 1200px) {
+      .stats-grid,
+      .grid-3,
+      .gallery,
+      .roi-grid,
+      .policy-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        padding: 0 40px 40px;
+      }
+    }
+
+    @media (max-width: 920px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .mobile-topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        background: rgba(12, 23, 48, 0.97);
+        color: white;
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(255,255,255,0.09);
+      }
+
+      .mobile-topbar button {
+        border: none;
+        background: var(--gold);
+        color: #1f1a13;
+        padding: 10px 14px;
+        border-radius: 999px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .main {
+        padding: 14px;
+      }
+
+      .hero-left {
+        padding: 42px 26px 28px;
+      }
+
+      .hero-right {
+        padding: 0 26px 28px;
+      }
+
+      .hero h2 {
+        font-size: 2.25rem;
+      }
+
+      .stats-grid,
+      .grid-2,
+      .grid-3,
+      .gallery,
+      .roi-grid,
+      .policy-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .sidebar,
+      .mobile-topbar,
+      .print-hide {
+        display: none !important;
+      }
+
+      .app-shell {
+        display: block;
+      }
+
+      .main {
+        padding: 0;
+      }
+
+      .panel,
+      section,
+      .footer,
+      .card,
+      .stat-card,
+      .roi-card,
+      .timeline-item,
+      .model-card {
+        box-shadow: none !important;
+      }
+
+      .hero {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <div><strong>Bahamas Luxury Proposal</strong></div>
+    <button onclick="window.print()">Save PDF</button>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1><span class="accent">Premium</span> Bahamas Luxury Residence Proposal</h1>
+        <p>High-scale 8–10 room Airbnb concept for modest luxury travelers.</p>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-label">Navigation</div>
+        <div class="nav-links">
+          <a href="#cover">Cover</a>
+          <a href="#dashboard">Dashboard</a>
+          <a href="#summary">Executive Summary</a>
+          <a href="#market">Market Position</a>
+          <a href="#standards">Guest Standards</a>
+          <a href="#design">Design Vision</a>
+          <a href="#gallery">Image Gallery</a>
+          <a href="#costs">Expense Models</a>
+          <a href="#revenue">Revenue Models</a>
+          <a href="#roi">ROI Snapshot</a>
+          <a href="#operations">Operations</a>
+          <a href="#roadmap">Roadmap</a>
+          <a href="#recommendation">Recommendation</a>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="sidebar-btn primary" onclick="window.print()">Print / Save as PDF</button>
+        <a class="sidebar-btn secondary" href="#recommendation">View Final Recommendation</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="panel">
+        <section id="cover" class="hero">
+          <div class="hero-left">
+            <div class="kicker">Luxury Hospitality Proposal</div>
+            <h2>High-Scale Bahamas Residence for Guests Who Value Privacy, Modesty, and Refined Living</h2>
+            <p>
+              This proposal outlines a premium 8–10 room Airbnb-style luxury residence in The Bahamas designed for
+              Muslim and non-Muslim travelers who prefer an alcohol-free, smoking-free, quiet, family-centered
+              environment with clear conduct standards and upscale presentation.
+            </p>
+
+            <div class="hero-tags">
+              <span class="tag">8–10 Luxury Rooms</span>
+              <span class="tag">Alcohol-Free</span>
+              <span class="tag">Smoking-Free</span>
+              <span class="tag">Marriage Verification</span>
+              <span class="tag">Premium Bahamas Positioning</span>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-card">
+              <h3>Project Snapshot</h3>
+              <div class="hero-metrics">
+                <div class="hero-metric">
+                  <strong>Target Build Class</strong>
+                  <span>High-end or ultra-luxury boutique residence</span>
+                </div>
+                <div class="hero-metric">
+                  <strong>Likely Best Strategic Fit</strong>
+                  <span>High-End Luxury Build model</span>
+                </div>
+                <div class="hero-metric">
+                  <strong>Core Commercial Angle</strong>
+                  <span>Luxury without party culture</span>
+                </div>
+                <div class="hero-metric">
+                  <strong>Primary Audience</strong>
+                  <span>Families, married couples, modest luxury travelers</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="content-wrap">
+
+          <section id="dashboard">
+            <h2 class="section-title">Executive Dashboard</h2>
+            <p class="section-subtitle">
+              This dashboard gives a fast investor-style summary of the concept before reviewing the full proposal.
+            </p>
+
+            <div class="stats-grid">
+              <div class="stat-card">
+                <div class="label">Room Count</div>
+                <div class="value">8–10</div>
+                <div class="small">Luxury ensuite guest rooms</div>
+              </div>
+              <div class="stat-card">
+                <div class="label">Target Cost Range</div>
+                <div class="value">$2.8M–$14M+</div>
+                <div class="small">Depending on build class</div>
+              </div>
+              <div class="stat-card">
+                <div class="label">Gross Revenue Range</div>
+                <div class="value">$273K–$2.68M</div>
+                <div class="small">By model and occupancy</div>
+              </div>
+              <div class="stat-card">
+                <div class="label">Brand Position</div>
+                <div class="value">Premium Niche</div>
+                <div class="small">Faith-sensitive and standards-driven</div>
+              </div>
+            </div>
+          </section>
+
+          <section id="summary">
+            <h2 class="section-title">1. Executive Summary</h2>
+            <p class="section-subtitle">
+              The concept is a luxury Bahamas residence intentionally built for guests who prefer beauty,
+              privacy, order, and clean living. It offers a disciplined alternative to mainstream vacation rentals
+              by combining upscale architecture with carefully defined guest standards.
+            </p>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3>Core Idea</h3>
+                <p>
+                  Develop an upscale 8–10 room residence that functions as a boutique Airbnb-style destination for
+                  guests who value elegance without alcohol, smoking, or party culture.
+                </p>
+              </div>
+              <div class="card">
+                <h3>Why It Can Win</h3>
+                <p>
+                  The property does not compete only on ocean views. It competes on trust, standards,
+                  quiet luxury, and a differentiated hospitality experience for a global niche audience.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="market">
+            <h2 class="section-title">2. Market Position and Audience</h2>
+            <p class="section-subtitle">
+              This property is best positioned as a premium niche offering rather than a general tourist product.
+            </p>
+
+            <div class="grid-3">
+              <div class="card">
+                <h3>Muslim Families</h3>
+                <p>Travelers seeking halal-friendly environments, family comfort, privacy, and conduct standards they do not have to negotiate.</p>
+              </div>
+              <div class="card">
+                <h3>Married Couples</h3>
+                <p>Couples who appreciate quiet, refined hospitality and a property culture that supports dignity and discretion.</p>
+              </div>
+              <div class="card">
+                <h3>Non-Muslim Modesty Travelers</h3>
+                <p>Guests drawn to clean living, no-smoking, no-alcohol spaces, family-centered stays, and calm luxury.</p>
+              </div>
+            </div>
+
+            <div class="note">
+              The strongest positioning language is not merely “religious lodging.” It is “a luxury residence for travelers who value standards.”
+            </div>
+          </section>
+
+          <section id="standards">
+            <h2 class="section-title">3. Guest Standards and Property Rules</h2>
+            <p class="section-subtitle">
+              The guest rules are not incidental. They are part of the product itself and help preserve the property’s atmosphere.
+            </p>
+
+            <div class="policy-grid">
+              <div class="policy-pill">No Alcohol on Property</div>
+              <div class="policy-pill">No Smoking on Property</div>
+              <div class="policy-pill">Marriage Proof for Couples</div>
+              <div class="policy-pill">Modest Dress in Shared Areas</div>
+            </div>
+
+            <div class="grid-2" style="margin-top:18px;">
+              <div class="card">
+                <h3>Commercial Benefit of Standards</h3>
+                <ul class="list">
+                  <li>Builds a distinctive reputation</li>
+                  <li>Reduces party-related misuse</li>
+                  <li>Attracts repeat niche clientele</li>
+                  <li>Encourages direct bookings from trust-based referrals</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Implementation Notes</h3>
+                <ul class="list">
+                  <li>Clearly present standards before booking</li>
+                  <li>Include acceptance in reservation terms</li>
+                  <li>Use a direct booking agreement for special stays</li>
+                  <li>Train staff to communicate rules respectfully and professionally</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section id="design">
+            <h2 class="section-title">4. Design Vision</h2>
+            <p class="section-subtitle">
+              The residence should feel upscale, photogenic, and serene. Its design should support both guest comfort and premium pricing.
+            </p>
+
+            <div class="grid-3">
+              <div class="card">
+                <h3>Exterior Character</h3>
+                <p>Contemporary Caribbean design, elegant entrance sequence, palms, premium exterior lighting, stone finishes, and water-facing terraces.</p>
+              </div>
+              <div class="card">
+                <h3>Interior Character</h3>
+                <p>Neutral palette, large suites, polished bathrooms, quiet luxury furniture, layered lighting, and restrained décor with premium materials.</p>
+              </div>
+              <div class="card">
+                <h3>Functional Program</h3>
+                <p>8–10 ensuite rooms, formal lounge, family dining area, outdoor terrace, premium pool, prayer room, and hidden back-of-house service flow.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="gallery">
+            <h2 class="section-title">5. High-Scale Visual Direction</h2>
+            <p class="section-subtitle">
+              These images demonstrate the visual level the property should aim for. Replace them with your final preferred or licensed images later.
+            </p>
+
+            <div class="gallery">
+              <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1000&q=80" alt="Luxury modern villa exterior">
+                <div class="caption">Modern luxury residence exterior with strong architectural presence.</div>
+              </div>
+              <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1499793983690-e29da59ef1c2?auto=format&fit=crop&w=1000&q=80" alt="Luxury pool and ocean setting">
+                <div class="caption">High-end pool and terrace experience with vacation appeal.</div>
+              </div>
+              <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1000&q=80" alt="Luxury suite interior">
+                <div class="caption">Elegant suite presentation suitable for premium nightly rates.</div>
+              </div>
+              <div class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1000&q=80" alt="Luxury lounge interior">
+                <div class="caption">Refined interior style built around calm, spacious living.</div>
+              </div>
+            </div>
+          </section>
+
+          <section id="costs">
+            <h2 class="section-title">6. Three Expense Cost Models</h2>
+            <p class="section-subtitle">
+              These models give a strategic financial structure for different build ambitions.
+            </p>
+
+            <div class="grid-3">
+              <div class="model-card">
+                <div class="model-head">
+                  <h3>Model 1</h3>
+                  <p>Moderate Luxury Build</p>
+                </div>
+                <div class="model-body">
+                  <div class="price">$2.8M–$4.2M</div>
+                  <table>
+                    <tr><th>Category</th><th>Estimate</th></tr>
+                    <tr><td>Land</td><td>$600K–$1.2M</td></tr>
+                    <tr><td>Construction</td><td>$1.6M–$2.3M</td></tr>
+                    <tr><td>Interior / Furnishings</td><td>$300K–$450K</td></tr>
+                    <tr><td>Pool / Landscaping</td><td>$150K–$250K</td></tr>
+                    <tr><td>Permits / Setup</td><td>$150K–$250K</td></tr>
+                  </table>
+                  <div class="note">A disciplined premium build that avoids over-capitalization.</div>
+                </div>
+              </div>
+
+              <div class="model-card">
+                <div class="model-head">
+                  <h3>Model 2</h3>
+                  <p>High-End Luxury Build</p>
+                </div>
+                <div class="model-body">
+                  <div class="price">$4.8M–$7.5M</div>
+                  <table>
+                    <tr><th>Category</th><th>Estimate</th></tr>
+                    <tr><td>Land</td><td>$1.2M–$2.2M</td></tr>
+                    <tr><td>Construction</td><td>$2.8M–$4.0M</td></tr>
+                    <tr><td>Interior / Furnishings</td><td>$650K–$900K</td></tr>
+                    <tr><td>Pool / Landscaping</td><td>$250K–$450K</td></tr>
+                    <tr><td>Permits / Setup</td><td>$200K–$350K</td></tr>
+                  </table>
+                  <div class="note">Likely the best balance of prestige, quality, and rate power.</div>
+                </div>
+              </div>
+
+              <div class="model-card">
+                <div class="model-head">
+                  <h3>Model 3</h3>
+                  <p>Ultra Luxury Signature Build</p>
+                </div>
+                <div class="model-body">
+                  <div class="price">$8.5M–$14M+</div>
+                  <table>
+                    <tr><th>Category</th><th>Estimate</th></tr>
+                    <tr><td>Prime Land</td><td>$2.5M–$4.5M</td></tr>
+                    <tr><td>Construction</td><td>$4.5M–$7.0M</td></tr>
+                    <tr><td>Interior / Furnishings</td><td>$1.0M–$1.5M</td></tr>
+                    <tr><td>Amenities / Exterior</td><td>$400K–$800K</td></tr>
+                    <tr><td>Permits / Setup</td><td>$300K–$500K</td></tr>
+                  </table>
+                  <div class="note">Best for a signature property with destination-level branding.</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="revenue">
+            <h2 class="section-title">7. Three Matching Revenue Models</h2>
+            <p class="section-subtitle">
+              These revenue profiles align with the build classes above and assume strong presentation, disciplined management, and selective guest control.
+            </p>
+
+            <div class="grid-3">
+              <div class="roi-card">
+                <h3>Revenue Model A</h3>
+                <div class="roi-number">$273K–$465K</div>
+                <p>Nightly rate: <strong>$1,500–$2,200</strong><br>Occupancy: <strong>50%–58%</strong></p>
+                <div class="note">Best matched to the Moderate Luxury model.</div>
+              </div>
+
+              <div class="roi-card">
+                <h3>Revenue Model B</h3>
+                <div class="roi-number">$562K–$1.07M</div>
+                <p>Nightly rate: <strong>$2,800–$4,500</strong><br>Occupancy: <strong>55%–65%</strong></p>
+                <div class="note">Best matched to the High-End Luxury model.</div>
+              </div>
+
+              <div class="roi-card">
+                <h3>Revenue Model C</h3>
+                <div class="roi-number">$1.27M–$2.68M</div>
+                <p>Nightly rate: <strong>$6,000–$10,500</strong><br>Occupancy: <strong>58%–70%</strong></p>
+                <div class="note">Best matched to the Ultra Luxury Signature model.</div>
+              </div>
+            </div>
+          </section>
+
+          <section id="roi">
+            <h2 class="section-title">8. ROI Snapshot</h2>
+            <p class="section-subtitle">
+              This section is not a full underwriting model, but it gives a strategic view of how the concept may perform.
+            </p>
+
+            <div class="roi-grid">
+              <div class="roi-card">
+                <h3>Most Balanced Strategy</h3>
+                <div class="roi-number">Model 2</div>
+                <p>Strong design presence, better pricing power, and more believable operational scalability than the lowest or highest model.</p>
+              </div>
+
+              <div class="roi-card">
+                <h3>Likely Best Commercial Logic</h3>
+                <div class="roi-number">Premium Niche</div>
+                <p>Win on trust, family suitability, modest luxury identity, and repeat referral demand instead of mass tourism competition.</p>
+              </div>
+
+              <div class="roi-card">
+                <h3>Capital Discipline Warning</h3>
+                <div class="roi-number">Do Not Overbuild</div>
+                <p>Luxury must support pricing. Build to the level the market and brand can justify, not just to impress visually.</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="operations">
+            <h2 class="section-title">9. Operations and Service Model</h2>
+            <p class="section-subtitle">
+              This concept depends on consistent operations that preserve both luxury presentation and house standards.
+            </p>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3>Core Operating Functions</h3>
+                <ul class="list">
+                  <li>General property manager</li>
+                  <li>Guest communications and concierge support</li>
+                  <li>Housekeeping and laundry</li>
+                  <li>Chef or halal meal coordination</li>
+                  <li>Grounds and pool maintenance</li>
+                  <li>Security and guest screening procedures</li>
+                </ul>
+              </div>
+              <div class="card">
+                <h3>Estimated Annual Operating Range</h3>
+                <div class="price">$180K–$850K</div>
+                <p>
+                  The upper range assumes higher service levels, premium staffing, transport coordination,
+                  and stronger luxury-brand maintenance requirements.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="roadmap">
+            <h2 class="section-title">10. Development Roadmap</h2>
+            <p class="section-subtitle">
+              A controlled rollout reduces risk and sharpens positioning before opening.
+            </p>
+
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-num">1</div>
+                <div>
+                  <h3>Site Feasibility</h3>
+                  <p>Confirm island selection, land conditions, access, utilities, beach proximity, and comparable premium rentals.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-num">2</div>
+                <div>
+                  <h3>Concept and Financial Framing</h3>
+                  <p>Finalize room count, amenity level, guest rules, build tier, and target nightly rate positioning.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-num">3</div>
+                <div>
+                  <h3>Legal and Policy Setup</h3>
+                  <p>Prepare booking terms, guest conduct agreement, marriage verification procedure, and operating compliance steps.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-num">4</div>
+                <div>
+                  <h3>Construction and Interior Delivery</h3>
+                  <p>Build for luxury appeal, heat durability, easy maintenance, and premium photography presentation.</p>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-num">5</div>
+                <div>
+                  <h3>Launch and Positioning</h3>
+                  <p>Professional photos, direct booking website, premium listing language, and highly selective guest onboarding.</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="recommendation">
+            <h2 class="section-title">11. Final Recommendation</h2>
+            <p class="section-subtitle">
+              The strongest choice is to begin with the <strong>High-End Luxury Build</strong> model and shape the property as a
+              premium modest-luxury destination rather than a general vacation rental.
+            </p>
+
+            <div class="grid-2">
+              <div class="card">
+                <h3>Recommended Direction</h3>
+                <p>
+                  Build an 8–10 room high-end residence with enough design authority to justify premium rates,
+                  but without the heavier capital burden and brand risk of an ultra-luxury signature estate.
+                </p>
+              </div>
+
+              <div class="card">
+                <h3>Strategic Reason</h3>
+                <p>
+                  This model creates a stronger balance between cost discipline, luxury presentation, revenue potential,
+                  and operational realism. It is likely the best fit for launching a durable niche hospitality brand.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <div class="footer">
+            <div>
+              <strong>Premium Bahamas Luxury Residence Proposal</strong><br>
+              Designed as a Vercel-ready single-file HTML investor presentation.
+            </div>
+            <div>
+              Use the Print / Save as PDF button to create a presentation PDF.<br>
+              Replace the demo images with your final luxury Bahamas visuals.
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
